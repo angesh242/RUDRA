@@ -1,0 +1,47 @@
+﻿@model RUDRA.Models.Account
+
+@{
+    ViewData["Title"] = "Update Account";
+}
+
+<h2>Create Account</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="aid" />
+    <div class="form-horizontal">
+        <hr />
+        @Html.LabelFor(m => m.account_holder_name)
+        @Html.TextBoxFor(m => m.account_holder_name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.account_holder_name)
+
+        @Html.LabelFor(m => m.account_holder_age)
+        @Html.TextBoxFor(m => m.account_holder_age, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.account_holder_age)
+
+        @Html.LabelFor(m => m.mobile)
+        @Html.TextBoxFor(m => m.mobile, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.mobile)
+
+        @Html.LabelFor(m => m.address)
+        @Html.TextBoxFor(m => m.address, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.address)
+
+        @Html.LabelFor(m => m.account_holder_adharcard)
+        @Html.TextBoxFor(m => m.account_holder_adharcard, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.account_holder_adharcard)
+
+        @Html.LabelFor(m => m.pin_code)
+        @Html.TextBoxFor(m => m.pin_code, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.pin_code)
+
+        @Html.LabelFor(m => m.active_status)
+        @Html.TextBoxFor(m => m.active_status, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.active_status)
+
+        <br />
+        <input type="submit" value="Save Changes" class="btn btn-success" />
+
+    </div>
+}

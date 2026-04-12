@@ -1,0 +1,21 @@
+﻿@model RUDRA.Models.Country
+
+@{
+    ViewData["Title"] = "Create Country";
+}
+
+<h2>Create Country</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.LabelFor(m => m.cname)
+        @Html.TextBoxFor(m => m.cname, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.cname)
+        <br />
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+}

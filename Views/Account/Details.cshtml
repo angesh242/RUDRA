@@ -1,0 +1,26 @@
+﻿@model RUDRA.Models.Account
+
+<h2>Account Details</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.account_holder_name)</dt>
+        <dd class="col-sm-10">@Model.account_holder_name</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.account_holder_age)</dt>
+        <dd class="col-sm-10">@Model.account_holder_age</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.mobile)</dt>
+        <dd class="col-sm-10">@Model.mobile</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.address)</dt>
+        <dd class="col-sm-10">@Model.address</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.active_status)</dt>
+        <dd class="col-sm-10">@Model.active_status</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Back to List", "Index")
+</p>

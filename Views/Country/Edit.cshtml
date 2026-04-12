@@ -1,0 +1,25 @@
+﻿@model RUDRA.Models.Country
+
+@{
+    ViewData["Title"] = "Update Country";
+}
+
+<h2>Update Country</h2>
+
+@using (Html.BeginForm())
+{
+
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="cid" />
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.LabelFor(m => m.cname)
+        @Html.TextBoxFor(m => m.cname, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.cname)
+
+        <br />
+        <input type="submit" value="Save Changes" class="btn btn-success" />
+
+    </div>
+}
