@@ -1,0 +1,27 @@
+@model RUDRA.Models.State
+
+@{
+    ViewData["Title"] = "Edit State";
+}
+
+<h2>Edit State</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="sid" />
+    <div class="form-group">
+        <label asp-for="sname"></label>
+        <input asp-for="sname" class="form-control" />
+        <span asp-validation-for="sname" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="cid"></label>
+        <input asp-for="cid" class="form-control" />
+        <span asp-validation-for="cid" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

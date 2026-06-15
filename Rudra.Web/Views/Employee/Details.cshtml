@@ -1,0 +1,35 @@
+@model Rudra.Core.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2>Employee Details</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Name</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+
+    <dt class="col-sm-2">Age</dt>
+    <dd class="col-sm-10">@Model.Age</dd>
+
+    <dt class="col-sm-2">Mobile</dt>
+    <dd class="col-sm-10">@Model.Mobile</dd>
+
+    <dt class="col-sm-2">Address</dt>
+    <dd class="col-sm-10">@Model.Address</dd>
+
+    <dt class="col-sm-2">Adhar</dt>
+    <dd class="col-sm-10">@Model.AdharCard</dd>
+
+    <dt class="col-sm-2">UserId</dt>
+    <dd class="col-sm-10">@Model.UserId</dd>
+
+    <dt class="col-sm-2">Role Id</dt>
+    <dd class="col-sm-10">@Model.RoleId</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.EmpId" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>

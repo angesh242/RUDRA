@@ -1,0 +1,41 @@
+@model IEnumerable<RUDRA.Models.Money>
+
+@{
+    ViewData["Title"] = "Money";
+}
+
+<h2>Money Records</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Gave</th>
+            <th>Recived</th>
+            <th>Pending</th>
+            <th>Account Id</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.money_gave</td>
+            <td>@item.money_recive</td>
+            <td>@item.money_pending</td>
+            <td>@item.aid</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.mid" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.mid" class="btn btn-sm btn-warning">Edit</a>
+                <form asp-action="Delete" asp-route-id="@item.mid" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

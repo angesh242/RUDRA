@@ -1,0 +1,37 @@
+@model IEnumerable<RUDRA.Models.City>
+
+@{
+    ViewData["Title"] = "Cities";
+}
+
+<h2>Cities</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>City Name</th>
+            <th>State Id</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.cityname</td>
+            <td>@item.sid</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.cityid" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.cityid" class="btn btn-sm btn-warning">Edit</a>
+                <form asp-action="Delete" asp-route-id="@item.cityid" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
