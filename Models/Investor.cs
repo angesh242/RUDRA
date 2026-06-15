@@ -6,7 +6,7 @@ namespace RUDRA.Models
     public class Investor
     {
         [Key]
-        public int Id { get; set; }
+        public int investorId { get; set; }
         public string Investor_Name { get; set; }
         public int age { get; set; }
         public int adharcard { get; set; }
