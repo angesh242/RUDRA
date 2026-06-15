@@ -11,5 +11,7 @@ namespace Rudra.Core.Models
         public string? Mobile { get; set; }
         public string? Address { get; set; }
         public string? AdharCard { get; set; }
+        public string? UserId { get; set; }
+        public string? Pswd { get; set; }
     }
 }
