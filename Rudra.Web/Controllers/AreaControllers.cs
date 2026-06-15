@@ -2,13 +2,13 @@
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class StateController : Controller
+    public class AreaControllers : Controller
     {
         private readonly ApplicationDBContext _context;
 
-        public StateController(ApplicationDBContext context)
+        public AreaControllers(ApplicationDBContext context)
         {
             _context = context;
         }
@@ -16,8 +16,8 @@ namespace RUDRA.Controllers
         // GET: Account
         public IActionResult Index()
         {
-            var states = _context.State.ToList();
-            return View(states);
+            var areas = _context.Area.ToList();
+            return View(areas);
         }
 
         // GET: Account/Details/5
@@ -26,11 +26,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var state = _context.State.FirstOrDefault(a => a.sid == id);
-            if (state == null)
+            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
+            if (area == null)
                 return NotFound();
 
-            return View(state);
+            return View(area);
         }
 
         // GET: Account/Create
@@ -42,15 +42,15 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(State state)
+        public IActionResult Create(Area area)
         {
             if (ModelState.IsValid)
             {
-                _context.State.Add(state);
+                _context.Area.Add(area);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(state);
+            return View(area);
         }
 
         // GET: Account/Edit/5
@@ -59,28 +59,28 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var state = _context.State.FirstOrDefault(a => a.sid == id);
-            if (state == null)
+            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
+            if (area == null)
                 return NotFound();
 
-            return View(state);
+            return View(area);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, State state)
+        public IActionResult Edit(int id, Area area)
         {
-            if (id != state.sid)
+            if (id != area.area_id)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.State.Update(state);
+                _context.Area.Update(area);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(state);
+            return View(area);
         }
 
         // GET: Account/Delete/5
@@ -89,11 +89,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var state = _context.State.FirstOrDefault(a => a.sid == id);
-            if (state == null)
+            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
+            if (area == null)
                 return NotFound();
 
-            return View(state);
+            return View(area);
         }
 
         // POST: Account/Delete/5
@@ -101,10 +101,10 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var state = _context.State.FirstOrDefault(a => a.sid == id);
-            if (state != null)
+            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
+            if (area != null)
             {
-                _context.State.Remove(state);
+                _context.Area.Remove(area);
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));

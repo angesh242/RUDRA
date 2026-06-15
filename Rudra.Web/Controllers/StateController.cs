@@ -2,13 +2,13 @@
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class MoneyController : Controller
+    public class StateController : Controller
     {
         private readonly ApplicationDBContext _context;
 
-        public MoneyController(ApplicationDBContext context)
+        public StateController(ApplicationDBContext context)
         {
             _context = context;
         }
@@ -16,8 +16,8 @@ namespace RUDRA.Controllers
         // GET: Account
         public IActionResult Index()
         {
-            var money = _context.Money.ToList();
-            return View(money);
+            var states = _context.State.ToList();
+            return View(states);
         }
 
         // GET: Account/Details/5
@@ -25,11 +25,12 @@ namespace RUDRA.Controllers
         {
             if (id == null)
                 return NotFound();
-            var money = _context.Money.FirstOrDefault(a => a.mid == id);
-            if (money == null)
+
+            var state = _context.State.FirstOrDefault(a => a.sid == id);
+            if (state == null)
                 return NotFound();
 
-            return View(money);
+            return View(state);
         }
 
         // GET: Account/Create
@@ -41,15 +42,15 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Money money)
+        public IActionResult Create(State state)
         {
             if (ModelState.IsValid)
             {
-                _context.Money.Add(money);
+                _context.State.Add(state);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(money);
+            return View(state);
         }
 
         // GET: Account/Edit/5
@@ -58,28 +59,28 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var money = _context.Money.FirstOrDefault(a => a.mid == id);
-            if (money == null)
+            var state = _context.State.FirstOrDefault(a => a.sid == id);
+            if (state == null)
                 return NotFound();
 
-            return View(money);
+            return View(state);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Money money)
+        public IActionResult Edit(int id, State state)
         {
-            if (id != money.mid)
+            if (id != state.sid)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.Money.Update(money);
+                _context.State.Update(state);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(money);
+            return View(state);
         }
 
         // GET: Account/Delete/5
@@ -88,11 +89,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var money = _context.Money.FirstOrDefault(a => a.mid == id);
-            if (money == null)
+            var state = _context.State.FirstOrDefault(a => a.sid == id);
+            if (state == null)
                 return NotFound();
 
-            return View(money);
+            return View(state);
         }
 
         // POST: Account/Delete/5
@@ -100,10 +101,10 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var money = _context.Money.FirstOrDefault(a => a.mid == id);
-            if (money != null)
+            var state = _context.State.FirstOrDefault(a => a.sid == id);
+            if (state != null)
             {
-                _context.Money.Remove(money);
+                _context.State.Remove(state);
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));

@@ -1,23 +1,25 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Rudra.Core.Models;
-using Rudra.Services.Services;
+using RUDRA.Models;
+using RUDRA.Models.DBContext;
+using System.Linq;
+using System.Threading.Tasks;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class InvestorControllers : Controller
+    public class AccountController : Controller
     {
-        private readonly IInvestorService _service;
+        private readonly ApplicationDBContext _context;
 
-        public InvestorControllers(IInvestorService service)
+        public AccountController(ApplicationDBContext context)
         {
-            _service = service;
+            _context = context;
         }
 
         // GET: Account
         public IActionResult Index()
         {
-            var investors = _service.GetAll();
-            return View(investors);
+            var accounts = _context.Account.ToList();
+            return View(accounts);
         }
 
         // GET: Account/Details/5
@@ -26,11 +28,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var investors = _service.GetById(id.Value);
-            if (investors == null)
+            var account = _context.Account.FirstOrDefault(a => a.aid == id);
+            if (account == null)
                 return NotFound();
 
-            return View(investors);
+            return View(account);
         }
 
         // GET: Account/Create
@@ -42,14 +44,15 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Investor investors)
+        public IActionResult Create(Account account)
         {
             if (ModelState.IsValid)
             {
-                _service.Create(investors);
+                _context.Account.Add(account);
+                _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(investors);
+            return View(account);
         }
 
         // GET: Account/Edit/5
@@ -58,27 +61,28 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var investor = _service.GetById(id.Value);
-            if (investor == null)
+            var account = _context.Account.FirstOrDefault(a => a.aid == id);
+            if (account == null)
                 return NotFound();
 
-            return View(investor);
+            return View(account);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Investor investor)
+        public IActionResult Edit(int id, Account account)
         {
-            if (id != investor.Id)
+            if (id != account.aid)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _service.Update(investor);
+                _context.Account.Update(account);
+                _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(investor);
+            return View(account);
         }
 
         // GET: Account/Delete/5
@@ -87,11 +91,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var investor = _service.GetById(id.Value);
-            if (investor == null)
+            var account = _context.Account.FirstOrDefault(a => a.aid == id);
+            if (account == null)
                 return NotFound();
 
-            return View(investor);
+            return View(account);
         }
 
         // POST: Account/Delete/5
@@ -99,7 +103,12 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            _service.Delete(id);
+            var account = _context.Account.FirstOrDefault(a => a.aid == id);
+            if (account != null)
+            {
+                _context.Account.Remove(account);
+                _context.SaveChanges();
+            }
             return RedirectToAction(nameof(Index));
         }
     }

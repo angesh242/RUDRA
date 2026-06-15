@@ -2,13 +2,13 @@
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class AreaControllers : Controller
+    public class CityControllers : Controller
     {
         private readonly ApplicationDBContext _context;
 
-        public AreaControllers(ApplicationDBContext context)
+        public CityControllers(ApplicationDBContext context)
         {
             _context = context;
         }
@@ -16,8 +16,8 @@ namespace RUDRA.Controllers
         // GET: Account
         public IActionResult Index()
         {
-            var areas = _context.Area.ToList();
-            return View(areas);
+            var city = _context.Citie.ToList();
+            return View(city);
         }
 
         // GET: Account/Details/5
@@ -26,11 +26,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
-            if (area == null)
+            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
+            if (city == null)
                 return NotFound();
 
-            return View(area);
+            return View(city);
         }
 
         // GET: Account/Create
@@ -42,15 +42,15 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Area area)
+        public IActionResult Create(City city)
         {
             if (ModelState.IsValid)
             {
-                _context.Area.Add(area);
+                _context.Citie.Add(city);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(area);
+            return View(city);
         }
 
         // GET: Account/Edit/5
@@ -59,28 +59,28 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
-            if (area == null)
+            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
+            if (city == null)
                 return NotFound();
 
-            return View(area);
+            return View(city);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Area area)
+        public IActionResult Edit(int id, City city)
         {
-            if (id != area.area_id)
+            if (id != city.cityid)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.Area.Update(area);
+                _context.Citie.Update(city);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(area);
+            return View(city);
         }
 
         // GET: Account/Delete/5
@@ -89,11 +89,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
-            if (area == null)
+            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
+            if (city == null)
                 return NotFound();
 
-            return View(area);
+            return View(city);
         }
 
         // POST: Account/Delete/5
@@ -101,10 +101,10 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var area = _context.Area.FirstOrDefault(a => a.area_id == id);
-            if (area != null)
+            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
+            if (city != null)
             {
-                _context.Area.Remove(area);
+                _context.Citie.Remove(city);
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));

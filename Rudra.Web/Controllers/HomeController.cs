@@ -2,7 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RUDRA.Models;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
     public class HomeController : Controller
     {

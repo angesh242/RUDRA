@@ -1,16 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
-using System.Linq;
-using System.Threading.Tasks;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class AccountController : Controller
+    public class RoleController : Controller
     {
         private readonly ApplicationDBContext _context;
 
-        public AccountController(ApplicationDBContext context)
+        public RoleController(ApplicationDBContext context)
         {
             _context = context;
         }
@@ -18,8 +16,8 @@ namespace RUDRA.Controllers
         // GET: Account
         public IActionResult Index()
         {
-            var accounts = _context.Account.ToList();
-            return View(accounts);
+            var role = _context.Role.ToList();
+            return View(role);
         }
 
         // GET: Account/Details/5
@@ -28,11 +26,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var account = _context.Account.FirstOrDefault(a => a.aid == id);
-            if (account == null)
+            var role = _context.Role.FirstOrDefault(a => a.rid == id);
+            if (role == null)
                 return NotFound();
 
-            return View(account);
+            return View(role);
         }
 
         // GET: Account/Create
@@ -44,15 +42,15 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Account account)
+        public IActionResult Create(Role role)
         {
             if (ModelState.IsValid)
             {
-                _context.Account.Add(account);
+                _context.Role.Add(role);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(account);
+            return View(role);
         }
 
         // GET: Account/Edit/5
@@ -61,28 +59,28 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var account = _context.Account.FirstOrDefault(a => a.aid == id);
-            if (account == null)
+            var role = _context.Role.FirstOrDefault(a => a.rid == id);
+            if (role == null)
                 return NotFound();
 
-            return View(account);
+            return View(role);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Account account)
+        public IActionResult Edit(int id, Role role)
         {
-            if (id != account.aid)
+            if (id != role.rid)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.Account.Update(account);
+                _context.Role.Update(role);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(account);
+            return View(role);
         }
 
         // GET: Account/Delete/5
@@ -91,11 +89,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var account = _context.Account.FirstOrDefault(a => a.aid == id);
-            if (account == null)
+            var role = _context.Role.FirstOrDefault(a => a.rid == id);
+            if (role == null)
                 return NotFound();
 
-            return View(account);
+            return View(role);
         }
 
         // POST: Account/Delete/5
@@ -103,10 +101,10 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var account = _context.Account.FirstOrDefault(a => a.aid == id);
-            if (account != null)
+            var role = _context.Role.FirstOrDefault(a => a.rid == id);
+            if (role != null)
             {
-                _context.Account.Remove(account);
+                _context.Role.Remove(role);
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));

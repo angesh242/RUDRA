@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
     public class CountryController : Controller
     {

@@ -1,23 +1,23 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using RUDRA.Models;
-using RUDRA.Models.DBContext;
+using Rudra.Core.Models;
+using Rudra.Services.Services;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class CityControllers : Controller
+    public class InvestorControllers : Controller
     {
-        private readonly ApplicationDBContext _context;
+        private readonly IInvestorService _service;
 
-        public CityControllers(ApplicationDBContext context)
+        public InvestorControllers(IInvestorService service)
         {
-            _context = context;
+            _service = service;
         }
 
         // GET: Account
         public IActionResult Index()
         {
-            var city = _context.Citie.ToList();
-            return View(city);
+            var investors = _service.GetAll();
+            return View(investors);
         }
 
         // GET: Account/Details/5
@@ -26,11 +26,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
-            if (city == null)
+            var investors = _service.GetById(id.Value);
+            if (investors == null)
                 return NotFound();
 
-            return View(city);
+            return View(investors);
         }
 
         // GET: Account/Create
@@ -42,15 +42,14 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(City city)
+        public IActionResult Create(Investor investors)
         {
             if (ModelState.IsValid)
             {
-                _context.Citie.Add(city);
-                _context.SaveChanges();
+                _service.Create(investors);
                 return RedirectToAction(nameof(Index));
             }
-            return View(city);
+            return View(investors);
         }
 
         // GET: Account/Edit/5
@@ -59,28 +58,27 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
-            if (city == null)
+            var investor = _service.GetById(id.Value);
+            if (investor == null)
                 return NotFound();
 
-            return View(city);
+            return View(investor);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, City city)
+        public IActionResult Edit(int id, Investor investor)
         {
-            if (id != city.cityid)
+            if (id != investor.Id)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.Citie.Update(city);
-                _context.SaveChanges();
+                _service.Update(investor);
                 return RedirectToAction(nameof(Index));
             }
-            return View(city);
+            return View(investor);
         }
 
         // GET: Account/Delete/5
@@ -89,11 +87,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
-            if (city == null)
+            var investor = _service.GetById(id.Value);
+            if (investor == null)
                 return NotFound();
 
-            return View(city);
+            return View(investor);
         }
 
         // POST: Account/Delete/5
@@ -101,12 +99,7 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var city = _context.Citie.FirstOrDefault(a => a.cityid == id);
-            if (city != null)
-            {
-                _context.Citie.Remove(city);
-                _context.SaveChanges();
-            }
+            _service.Delete(id);
             return RedirectToAction(nameof(Index));
         }
     }

@@ -2,13 +2,13 @@
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 
-namespace RUDRA.Controllers
+namespace RUDRA.Rudra.Web.Controllers
 {
-    public class RoleController : Controller
+    public class MoneyController : Controller
     {
         private readonly ApplicationDBContext _context;
 
-        public RoleController(ApplicationDBContext context)
+        public MoneyController(ApplicationDBContext context)
         {
             _context = context;
         }
@@ -16,8 +16,8 @@ namespace RUDRA.Controllers
         // GET: Account
         public IActionResult Index()
         {
-            var role = _context.Role.ToList();
-            return View(role);
+            var money = _context.Money.ToList();
+            return View(money);
         }
 
         // GET: Account/Details/5
@@ -25,12 +25,11 @@ namespace RUDRA.Controllers
         {
             if (id == null)
                 return NotFound();
-
-            var role = _context.Role.FirstOrDefault(a => a.rid == id);
-            if (role == null)
+            var money = _context.Money.FirstOrDefault(a => a.mid == id);
+            if (money == null)
                 return NotFound();
 
-            return View(role);
+            return View(money);
         }
 
         // GET: Account/Create
@@ -42,15 +41,15 @@ namespace RUDRA.Controllers
         // POST: Account/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Role role)
+        public IActionResult Create(Money money)
         {
             if (ModelState.IsValid)
             {
-                _context.Role.Add(role);
+                _context.Money.Add(money);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(role);
+            return View(money);
         }
 
         // GET: Account/Edit/5
@@ -59,28 +58,28 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var role = _context.Role.FirstOrDefault(a => a.rid == id);
-            if (role == null)
+            var money = _context.Money.FirstOrDefault(a => a.mid == id);
+            if (money == null)
                 return NotFound();
 
-            return View(role);
+            return View(money);
         }
 
         // POST: Account/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Role role)
+        public IActionResult Edit(int id, Money money)
         {
-            if (id != role.rid)
+            if (id != money.mid)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.Role.Update(role);
+                _context.Money.Update(money);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
-            return View(role);
+            return View(money);
         }
 
         // GET: Account/Delete/5
@@ -89,11 +88,11 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var role = _context.Role.FirstOrDefault(a => a.rid == id);
-            if (role == null)
+            var money = _context.Money.FirstOrDefault(a => a.mid == id);
+            if (money == null)
                 return NotFound();
 
-            return View(role);
+            return View(money);
         }
 
         // POST: Account/Delete/5
@@ -101,10 +100,10 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var role = _context.Role.FirstOrDefault(a => a.rid == id);
-            if (role != null)
+            var money = _context.Money.FirstOrDefault(a => a.mid == id);
+            if (money != null)
             {
-                _context.Role.Remove(role);
+                _context.Money.Remove(money);
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));
