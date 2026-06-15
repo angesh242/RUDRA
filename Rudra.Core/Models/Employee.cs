@@ -13,5 +13,6 @@ namespace Rudra.Core.Models
         public int? AdharCard { get; set; }
         public string? UserId { get; set; }
         public string? Pswd { get; set; }
+        public int RoleId { get; set; }
     }
 }

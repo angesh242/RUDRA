@@ -1,7 +1,5 @@
-using System.Collections.Generic;
-using System.Linq;
-using Rudra.Core.Models;
 using Microsoft.EntityFrameworkCore;
+using Rudra.Core.Models;
 
 namespace Rudra.Repository.Repositories
 {

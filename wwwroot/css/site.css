@@ -20,3 +20,25 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Responsive helpers */
+.img-responsive, img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container-fluid .container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Improve form spacing on small devices */
+@media (max-width: 575.98px) {
+  .form-label { font-size: 0.95rem; }
+  .form-control { font-size: 0.95rem; padding: 10px; }
+  .navbar-brand { font-size: 1rem; }
+}
+
+/* Ensure tables scroll on small screens */
+.table-responsive { overflow-x: auto; }
