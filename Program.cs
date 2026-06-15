@@ -8,6 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Register legacy DbContext used by some existing controllers (keeps compatibility)
+builder.Services.AddDbContext<RUDRA.Models.DBContext.ApplicationDBContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddScoped<IInvestorRepository, InvestorRepository>();
 builder.Services.AddScoped<IInvestorService, InvestorService>();
 builder.Services.AddScoped<Rudra.Repository.Repositories.IEmployeeRepository, Rudra.Repository.Repositories.EmployeeRepository>();
