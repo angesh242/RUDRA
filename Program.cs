@@ -1,14 +1,18 @@
 using Microsoft.EntityFrameworkCore;
-using RUDRA.Models.DBContext;
+using Rudra.Repository;
+using Rudra.Repository.Repositories;
+using Rudra.Services.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add DbContext
-builder.Services.AddDbContext<ApplicationDBContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
-);
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Add MVC
+builder.Services.AddScoped<IInvestorRepository, InvestorRepository>();
+builder.Services.AddScoped<IInvestorService, InvestorService>();
+builder.Services.AddScoped<Rudra.Repository.Repositories.IEmployeeRepository, Rudra.Repository.Repositories.EmployeeRepository>();
+builder.Services.AddScoped<Rudra.Services.Services.IEmployeeService, Rudra.Services.Services.EmployeeService>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -26,7 +30,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Account}/{action=Index}/{id?}"
-);
+    pattern: "{controller=Account}/{action=Index}/{id?}");
 
 app.Run();

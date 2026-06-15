@@ -1,22 +1,22 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using RUDRA.Models;
-using RUDRA.Models.DBContext;
+using Rudra.Core.Models;
+using Rudra.Services.Services;
 
 namespace RUDRA.Controllers
 {
     public class InvestorControllers : Controller
     {
-        private readonly ApplicationDBContext _context;
+        private readonly IInvestorService _service;
 
-        public InvestorControllers(ApplicationDBContext context)
+        public InvestorControllers(IInvestorService service)
         {
-            _context = context;
+            _service = service;
         }
 
         // GET: Account
         public IActionResult Index()
         {
-            var investors = _context.Investor.ToList();
+            var investors = _service.GetAll();
             return View(investors);
         }
 
@@ -26,7 +26,7 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var investors = _context.Investor.FirstOrDefault(a => a.investorId == id);
+            var investors = _service.GetById(id.Value);
             if (investors == null)
                 return NotFound();
 
@@ -46,8 +46,7 @@ namespace RUDRA.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Investor.Add(investors);
-                _context.SaveChanges();
+                _service.Create(investors);
                 return RedirectToAction(nameof(Index));
             }
             return View(investors);
@@ -59,7 +58,7 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var investor = _context.Investor.FirstOrDefault(a => a.investorId == id);
+            var investor = _service.GetById(id.Value);
             if (investor == null)
                 return NotFound();
 
@@ -71,13 +70,12 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Edit(int id, Investor investor)
         {
-            if (id != investor.investorId)
+            if (id != investor.Id)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                _context.Investor.Update(investor);
-                _context.SaveChanges();
+                _service.Update(investor);
                 return RedirectToAction(nameof(Index));
             }
             return View(investor);
@@ -89,7 +87,7 @@ namespace RUDRA.Controllers
             if (id == null)
                 return NotFound();
 
-            var investor = _context.Investor.FirstOrDefault(a => a.investorId == id);
+            var investor = _service.GetById(id.Value);
             if (investor == null)
                 return NotFound();
 
@@ -101,12 +99,7 @@ namespace RUDRA.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var investor = _context.Investor.FirstOrDefault(a => a.investorId == id);
-            if (investor != null)
-            {
-                _context.Investor.Remove(investor);
-                _context.SaveChanges();
-            }
+            _service.Delete(id);
             return RedirectToAction(nameof(Index));
         }
     }

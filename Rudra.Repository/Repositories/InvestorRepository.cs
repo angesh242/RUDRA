@@ -1,0 +1,48 @@
+using System.Collections.Generic;
+using System.Linq;
+using Rudra.Core.Models;
+
+namespace Rudra.Repository.Repositories
+{
+    public class InvestorRepository : IInvestorRepository
+    {
+        private readonly ApplicationDbContext _context;
+
+        public InvestorRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IEnumerable<Investor> GetAll()
+        {
+            return _context.Investors.ToList();
+        }
+
+        public Investor? GetById(int id)
+        {
+            return _context.Investors.FirstOrDefault(i => i.Id == id);
+        }
+
+        public void Add(Investor investor)
+        {
+            _context.Investors.Add(investor);
+            _context.SaveChanges();
+        }
+
+        public void Update(Investor investor)
+        {
+            _context.Investors.Update(investor);
+            _context.SaveChanges();
+        }
+
+        public void Delete(int id)
+        {
+            var inv = _context.Investors.FirstOrDefault(i => i.Id == id);
+            if (inv != null)
+            {
+                _context.Investors.Remove(inv);
+                _context.SaveChanges();
+            }
+        }
+    }
+}
