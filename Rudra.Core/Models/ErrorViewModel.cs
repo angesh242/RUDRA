@@ -1,4 +1,4 @@
-namespace RUDRA.Models
+namespace RUDRA.Core.Models
 {
     public class ErrorViewModel
     {

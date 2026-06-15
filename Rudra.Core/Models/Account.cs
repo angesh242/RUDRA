@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Security.Cryptography;
 
-namespace RUDRA.Models
+namespace RUDRA.Core.Models
 {
     public class Account
     {

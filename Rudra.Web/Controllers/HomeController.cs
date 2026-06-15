@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using RUDRA.Core.Models;
 using RUDRA.Models;
 
 namespace RUDRA.Rudra.Web.Controllers

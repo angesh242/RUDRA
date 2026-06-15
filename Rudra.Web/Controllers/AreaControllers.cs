@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RUDRA.Core.Models;
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 

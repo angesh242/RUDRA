@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
+using RUDRA.Core.Models;
 using RUDRA.Models;
 using RUDRA.Models.DBContext;
 

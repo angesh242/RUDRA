@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace RUDRA.Models
+namespace RUDRA.Core.Models
 {
     public class City
     {

@@ -1,8 +1,6 @@
-﻿using RUDRA.Models;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.SqlServer;
+﻿using Microsoft.EntityFrameworkCore;
 using Rudra.Core.Models;
+using RUDRA.Core.Models;
 
 namespace RUDRA.Models.DBContext
 {

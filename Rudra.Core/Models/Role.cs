@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 
-namespace RUDRA.Models
+namespace RUDRA.Core.Models
 {
     public class Role
     {
