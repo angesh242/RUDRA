@@ -17,6 +17,9 @@ namespace Rudra.Services.Services
 
         public Employee? GetById(int id) => _repo.GetById(id);
 
+        public Employee? GetByUserCredentials(string userid, string pswd) =>
+            _repo.GetByUserCredentials(userid, pswd);
+
         public void Create(Employee employee) => _repo.Add(employee);
 
         public void Update(Employee employee) => _repo.Update(employee);

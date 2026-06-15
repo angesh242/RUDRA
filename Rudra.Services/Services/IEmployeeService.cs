@@ -7,6 +7,7 @@ namespace Rudra.Services.Services
     {
         IEnumerable<Employee> GetAll();
         Employee? GetById(int id);
+        Employee? GetByUserCredentials(string userid, string pswd);
         void Create(Employee employee);
         void Update(Employee employee);
         void Delete(int id);

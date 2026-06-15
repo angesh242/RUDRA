@@ -3,16 +3,20 @@ using RUDRA.Models;
 using RUDRA.Models.DBContext;
 using System.Linq;
 using System.Threading.Tasks;
+using Rudra.Services.Services;
+using Rudra.Core.Models;
 
 namespace RUDRA.Rudra.Web.Controllers
 {
     public class AccountController : Controller
     {
         private readonly ApplicationDBContext _context;
+        private readonly IEmployeeService _employeeService;
 
-        public AccountController(ApplicationDBContext context)
+        public AccountController(ApplicationDBContext context, IEmployeeService employeeService)
         {
             _context = context;
+            _employeeService = employeeService;
         }
 
         // GET: Account
@@ -39,6 +43,36 @@ namespace RUDRA.Rudra.Web.Controllers
         public IActionResult Create()
         {
             return View();
+        }
+
+        // GET: Account/Login
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        // POST: Account/Login
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Login(string userid, string pswd)
+        {
+            if (string.IsNullOrWhiteSpace(userid) || string.IsNullOrWhiteSpace(pswd))
+            {
+                ModelState.AddModelError(string.Empty, "Enter username and password.");
+                return View();
+            }
+
+            var user = _employeeService.GetByUserCredentials(userid, pswd);
+            if (user == null)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid username or password.");
+                return View();
+            }
+
+            // simple cookie to indicate authenticated user
+            Response.Cookies.Append("_user", userid);
+
+            return RedirectToAction(nameof(Index));
         }
 
         // POST: Account/Create

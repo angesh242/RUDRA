@@ -21,6 +21,14 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+// Ensure database schema for ApplicationDbContext exists at startup (creates tables from the model when missing).
+// This helps development scenarios where migrations haven't been applied yet and prevents "Invalid object name 'Employees'".
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    db.Database.EnsureCreated();
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -34,6 +42,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Account}/{action=Index}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
 app.Run();
