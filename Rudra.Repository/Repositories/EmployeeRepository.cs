@@ -51,24 +51,16 @@ namespace Rudra.Repository.Repositories
             var userParam = userid.Trim();
             var passParam = pswd.Trim();
 
+            // Use LINQ so EF Core projects all mapped properties (including RoleId) automatically.
+            // Keep the same normalization: compare UserId case-insensitively and Pswd exactly.
             var emp = _context.Employees
-                .FromSqlInterpolated($@"SELECT EmpId, Name, Age, Mobile, Address, AdharCard,
-                                          CAST([UserId] AS nvarchar(50)) AS [UserId],
-                                          CAST([Pswd] AS nvarchar(50)) AS [Pswd]
-                                   FROM [Employee]
-                                   WHERE CAST([UserId] AS nvarchar(50)) = {userParam}
-                                     AND CAST([Pswd] AS nvarchar(50)) = {passParam}")
                 .AsNoTracking()
-                .FirstOrDefault();
+                .FirstOrDefault(e => e.UserId != null
+                                     && e.UserId.Trim().ToLower() == userNorm
+                                     && e.Pswd != null
+                                     && e.Pswd == passNorm);
 
-            if (emp == null)
-                return null;
-
-            // Compare user id case-insensitively in memory to match previous behavior
-            if (emp.UserId != null && emp.UserId.Trim().ToLower() == userNorm && emp.Pswd != null && emp.Pswd == passNorm)
-                return emp;
-
-            return null;
+            return emp;
         }
     }
 }

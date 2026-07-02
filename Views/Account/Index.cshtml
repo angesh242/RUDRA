@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Account";
+}
+
+<h2>Account</h2>
+
+@if (Context.Request.Cookies["_user"] != null)
+{
+    <p>Signed in as <strong>@Context.Request.Cookies["_user"]</strong></p>
+    <p><a asp-controller="Employee" asp-action="Index" class="btn btn-sm btn-primary">View Employees</a></p>
+}
+else
+{
+    <p>You are not signed in.</p>
+    <p><a asp-action="Login" class="btn btn-sm btn-primary">Login</a></p>
+}
