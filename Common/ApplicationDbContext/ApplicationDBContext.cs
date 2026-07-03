@@ -14,6 +14,10 @@ namespace RUDRA.Models.DBContext
         public DbSet<Account> Account { get; set; }
         public DbSet<Area> Area { get; set; }
         public DbSet<Employee> Employees { get; set; }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Employee>().ToTable("Employee");
+        }
         public DbSet<City> Citie  { get; set; }
         public DbSet<Country> Country { get; set; }
         public DbSet<Investor> Investors { get; set; }
@@ -26,3 +30,4 @@ namespace RUDRA.Models.DBContext
 
     }
 }
+

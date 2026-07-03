@@ -56,10 +56,11 @@ namespace Rudra.Repository.Repositories
             // Keep the same normalization: compare UserId case-insensitively and Pswd exactly.
             var emp = _context.Employees
                 .AsNoTracking()
-                .FirstOrDefault(e => e.UserId != null
-                                     && e.UserId.Trim().ToLower() == userNorm
-                                     && e.Pswd != null
-                                     && e.Pswd == passNorm);
+                .FirstOrDefault(e =>
+                    e.UserId != null &&
+                    e.UserId.Trim().ToLower() == userNorm &&
+                    e.Pswd != null &&
+                    e.Pswd == passNorm);
 
             return emp;
         }
