@@ -1,14 +1,15 @@
 using System.Collections.Generic;
 using System.Linq;
 using Rudra.Core.Models;
+using RUDRA.Models.DBContext;
 
 namespace Rudra.Repository.Repositories
 {
     public class InvestorRepository : IInvestorRepository
     {
-        private readonly ApplicationDbContext _context;
+        private readonly ApplicationDBContext _context;
 
-        public InvestorRepository(ApplicationDbContext context)
+        public InvestorRepository(ApplicationDBContext context)
         {
             _context = context;
         }

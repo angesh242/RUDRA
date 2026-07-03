@@ -13,14 +13,16 @@ namespace RUDRA.Models.DBContext
 
         public DbSet<Account> Account { get; set; }
         public DbSet<Area> Area { get; set; }
+        public DbSet<Employee> Employees { get; set; }
         public DbSet<City> Citie  { get; set; }
         public DbSet<Country> Country { get; set; }
-        public DbSet<Investor> Investor { get; set; }
+        public DbSet<Investor> Investors { get; set; }
         public DbSet<Money> Money { get; set; }
         public DbSet<Money_History> Money_History { get; set; }
         public DbSet<Role> Role { get; set; }
         public DbSet<State> State { get; set; }
-
+        public DbSet<Grahak> Grahak { get; set; }
+        
 
     }
 }

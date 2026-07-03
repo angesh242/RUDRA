@@ -1,13 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using Rudra.Core.Models;
+using RUDRA.Models.DBContext;
 
 namespace Rudra.Repository.Repositories
 {
     public class EmployeeRepository : IEmployeeRepository
     {
-        private readonly ApplicationDbContext _context;
+        private readonly ApplicationDBContext _context;
 
-        public EmployeeRepository(ApplicationDbContext context)
+        public EmployeeRepository(ApplicationDBContext context)
         {
             _context = context;
         }

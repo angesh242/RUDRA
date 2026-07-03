@@ -14,5 +14,8 @@ namespace Rudra.Core.Models
         public string? UserId { get; set; }
         public string? Pswd { get; set; }
         public int RId { get; set; }
+        public int area_Id { get; set; }
     }
 }
+
+//Need to Add more table Garahak (who take money and return money)

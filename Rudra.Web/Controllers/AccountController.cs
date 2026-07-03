@@ -73,7 +73,8 @@ namespace RUDRA.Rudra.Web.Controllers
             // simple cookie to indicate authenticated user
             Response.Cookies.Append("_user", userid);
 
-            return RedirectToAction(nameof(Index));
+            // After successful login redirect to the application homepage (Home/Index)
+            return RedirectToAction("Index", "Home");
         }
 
         // POST: Account/Create

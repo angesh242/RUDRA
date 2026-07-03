@@ -9,23 +9,132 @@
     <link rel="stylesheet" href="~/RUDRA.styles.css" asp-append-version="true" />
 </head>
 <body>
+    @inject Rudra.Services.Services.IEmployeeService EmployeeService
+    @inject RUDRA.Models.DBContext.ApplicationDBContext CommonDb
+
+    @{
+        var currentUser = Context.Request.Cookies["_user"];
+        var hour = DateTime.Now.Hour;
+        // Choose a pleasant color based on time of day
+        string navColor;
+        bool darkText;
+        if (hour >= 6 && hour < 12)
+        {
+            // Morning - soft mint
+            navColor = "#d0f7d8";
+            darkText = true;
+        }
+        else if (hour >= 12 && hour < 18)
+        {
+            // Afternoon - light green
+            navColor = "#c8f2c8";
+            darkText = true;
+        }
+        else if (hour >= 18 && hour < 21)
+        {
+            // Evening - warm peach
+            navColor = "#ffe6cc";
+            darkText = true;
+        }
+        else
+        {
+            // Night - darker green (use light text)
+            navColor = "#1b5e20";
+            darkText = false;
+        }
+    }
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm @(darkText ? "navbar-light" : "navbar-dark") border-bottom box-shadow mb-3" style="background-color: @navColor;">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">RUDRA</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="navbar-collapse collapse d-sm-inline-flex">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+                        @{
+                            // determine whether user is Admin or Super User
+                            bool showAllTabs = false;
+                            if (!string.IsNullOrEmpty(currentUser))
+                            {
+                                var emp = EmployeeService.GetAll().FirstOrDefault(e => e.UserId == currentUser);
+                                if (emp != null)
+                                {
+                                    try
+                                    {
+                                        var role = CommonDb.Role.FirstOrDefault(r => r.rid == emp.RId);
+                                        if (role != null)
+                                        {
+                                            var rn = (role.role_name ?? string.Empty).Trim().ToLower();
+                                            if (rn == "admin" || rn == "super user" || rn == "superuser" || rn == "super_user")
+                                            {
+                                                showAllTabs = true;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            // fallback by common admin role ids
+                                            if (emp.RId == 1 || emp.RId == 2)
+                                            {
+                                                showAllTabs = true;
+                                            }
+                                        }
+                                    }
+                                    catch { /* ignore DB lookup errors and default to limited tabs */ }
+                                }
+                            }
+
+                            if (!showAllTabs)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Investor" asp-action="Index">Investor</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Grahak" asp-action="Index">Grahak</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Investor" asp-action="Index">Investor</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Index">Employee</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Role" asp-action="Index">Role</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Country" asp-action="Index">Country</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="State" asp-action="Index">State</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="City" asp-action="Index">City</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Area" asp-action="Index">Area</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Money" asp-action="Index">Money</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Grahak" asp-action="Index">Grahak</a>
+                                </li>
+                            }
+                        }
                     </ul>
+                    <div class="d-flex align-items-center ms-auto">
+                        @if (!string.IsNullOrEmpty(currentUser))
+                        {
+                            <span class="navbar-text">@currentUser</span>
+                        }
+                    </div>
                 </div>
             </div>
         </nav>
