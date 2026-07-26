@@ -1,0 +1,48 @@
+@model IEnumerable<Rudra.Core.Models.Investor>
+
+@{
+    ViewData["Title"] = "Investors";
+}
+
+<h2>Investors</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Invest Money</th>
+            <th>Return Money</th>
+            <th>Pending Money</th>
+            <th>Mobile</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.investorId</td>
+                <td>@item.Investor_Name</td>
+                <td>@item.Age</td>
+                <td>@item.invest_money</td>
+                <td>@item.return_money</td>
+                <td>@item.pendingmoney</td>
+                <td>@item.mobileno</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.investorId">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.investorId">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.investorId">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
