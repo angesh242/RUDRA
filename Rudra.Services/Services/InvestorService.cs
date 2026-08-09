@@ -13,13 +13,13 @@ namespace Rudra.Services.Services
             _repo = repo;
         }
 
-        public IEnumerable<Investor> GetAll() => _repo.GetAll();
+        public IEnumerable<Investors> GetAll() => _repo.GetAll();
 
-        public Investor? GetById(int id) => _repo.GetById(id);
+        public Investors? GetById(int id) => _repo.GetById(id);
 
-        public void Create(Investor investor) => _repo.Add(investor);
+        public void Create(Investors investor) => _repo.Add(investor);
 
-        public void Update(Investor investor) => _repo.Update(investor);
+        public void Update(Investors investor) => _repo.Update(investor);
 
         public void Delete(int id) => _repo.Delete(id);
     }

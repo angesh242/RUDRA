@@ -5,10 +5,10 @@ namespace Rudra.Services.Services
 {
     public interface IInvestorService
     {
-        IEnumerable<Investor> GetAll();
-        Investor? GetById(int id);
-        void Create(Investor investor);
-        void Update(Investor investor);
+        IEnumerable<Investors> GetAll();
+        Investors? GetById(int id);
+        void Create(Investors investor);
+        void Update(Investors investor);
         void Delete(int id);
     }
 }

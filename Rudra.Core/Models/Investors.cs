@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Rudra.Core.Models
 {
-    public class Investor
+    public class Investors
     {
         [Key]
         public int Id { get; set; }

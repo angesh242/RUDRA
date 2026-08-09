@@ -1,4 +1,4 @@
-@model IEnumerable<Rudra.Core.Models.Investor>
+@model IEnumerable<Rudra.Core.Models.Investors>
 
 @{
     ViewData["Title"] = "Investors";
@@ -29,17 +29,17 @@
         foreach (var item in Model)
         {
             <tr>
-                <td>@item.investorId</td>
-                <td>@item.Investor_Name</td>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
                 <td>@item.Age</td>
-                <td>@item.invest_money</td>
-                <td>@item.return_money</td>
-                <td>@item.pendingmoney</td>
-                <td>@item.mobileno</td>
+                <td>@item.InvestMoney</td>
+                <td>@item.ReturnMoney</td>
+                <td>@item.PendingMoney</td>
+                <td>@item.MobileNo</td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@item.investorId">Details</a> |
-                    <a asp-action="Edit" asp-route-id="@item.investorId">Edit</a> |
-                    <a asp-action="Delete" asp-route-id="@item.investorId">Delete</a>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
                 </td>
             </tr>
         }

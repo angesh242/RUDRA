@@ -73,7 +73,7 @@ namespace Rudra.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Investor investor)
+        public IActionResult Create(Investors investor)
         {
             if (ModelState.IsValid)
             {
@@ -93,7 +93,7 @@ namespace Rudra.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Investor investor)
+        public IActionResult Edit(int id, Investors investor)
         {
             if (id != investor.Id) return NotFound();
             if (ModelState.IsValid)

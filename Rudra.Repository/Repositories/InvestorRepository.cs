@@ -14,23 +14,23 @@ namespace Rudra.Repository.Repositories
             _context = context;
         }
 
-        public IEnumerable<Investor> GetAll()
+        public IEnumerable<Investors> GetAll()
         {
             return _context.Investors.ToList();
         }
 
-        public Investor? GetById(int id)
+        public Investors? GetById(int id)
         {
             return _context.Investors.FirstOrDefault(i => i.Id == id);
         }
 
-        public void Add(Investor investor)
+        public void Add(Investors investor)
         {
             _context.Investors.Add(investor);
             _context.SaveChanges();
         }
 
-        public void Update(Investor investor)
+        public void Update(Investors investor)
         {
             _context.Investors.Update(investor);
             _context.SaveChanges();

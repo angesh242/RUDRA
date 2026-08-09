@@ -5,10 +5,10 @@ namespace Rudra.Repository.Repositories
 {
     public interface IInvestorRepository
     {
-        IEnumerable<Investor> GetAll();
-        Investor? GetById(int id);
-        void Add(Investor investor);
-        void Update(Investor investor);
+        IEnumerable<Investors> GetAll();
+        Investors? GetById(int id);
+        void Add(Investors investor);
+        void Update(Investors investor);
         void Delete(int id);
     }
 }
